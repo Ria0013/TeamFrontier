@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Team. Frontier</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 영문 픽셀 -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<!-- 한글 픽셀 -->
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+cursor:none;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#212121;
+color:#f7d18c;
+overflow-x:hidden;
+font-family:Pretendard,sans-serif;
+
+}
+
+/* ------------------ 배경 ------------------ */
+
+#particles{
+
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+z-index:-5;
+
+}
+
+#clickParticle{
+
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-3;
+
+}
+
+/* ------------------ 커서 ------------------ */
+
+.cursor{
+
+position:fixed;
+width:18px;
+height:18px;
+
+border:2px solid #f7d18c;
+
+transform:translate(-50%,-50%);
+pointer-events:none;
+z-index:9999;
+
+transition:.08s;
+
+}
+
+/* ------------------ 공통 ------------------ */
+
+section{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+padding:60px 20px;
+
+position:relative;
+
+}
+
+.logo{
+
+width:80px;
+
+margin-bottom:25px;
+
+image-rendering:pixelated;
+
+}
+
+.title{
+
+font-family:'Press Start 2P',cursive;
+
+font-size:38px;
+
+text-align:center;
+
+line-height:1.5;
+
+letter-spacing:2px;
+
+}
+
+.sub{
+
+margin-top:30px;
+
+font-size:15px;
+
+opacity:.85;
+
+text-align:center;
+
+}
+
+.credit{
+
+position:absolute;
+
+bottom:35px;
+
+font-size:13px;
+
+opacity:.6;
+
+}
+
+/* ------------------ 로딩 ------------------ */
+
+#loading{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+background:#212121;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+z-index:99999;
+
+transition:1s;
+
+}
+
+.loaderTitle{
+
+font-family:'Press Start 2P';
+
+font-size:18px;
+
+animation:blink 1s infinite;
+
+}
+
+.loaderText{
+
+margin-top:35px;
+
+font-size:13px;
+
+opacity:.7;
+
+}
+
+.bar{
+
+margin-top:30px;
+
+width:230px;
+
+height:12px;
+
+border:2px solid white;
+
+}
+
+.barFill{
+
+height:100%;
+
+width:0%;
+
+background:#f7d18c;
+
+animation:load 2.8s forwards;
+
+}
+
+@keyframes load{
+
+0%{width:0;}
+
+100%{width:100%;}
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.35;
+
+}
+
+}
+
+/* ------------------ 소개 박스 ------------------ */
+
+.container{
+
+width:min(1000px,95%);
+
+margin:auto;
+
+}
+
+.box{
+
+border:2px solid white;
+
+background:#212121;
+
+padding:28px;
+
+margin-bottom:30px;
+
+}
+
+.box h2{
+
+font-family:'Press Start 2P';
+
+font-size:18px;
+
+margin-bottom:20px;
+
+color:#f7d18c;
+
+}
+
+.box p{
+
+line-height:2;
+
+font-size:16px;
+
+}
+
+/* ------------------ 펼치기 ------------------ */
+
+details{
+
+border:2px solid white;
+
+padding:18px;
+
+margin-top:15px;
+
+}
+
+summary{
+
+font-weight:bold;
+
+font-size:17px;
+
+cursor:pointer;
+
+}
+
+details p{
+
+margin-top:18px;
+
+line-height:2;
+
+}
+
+/* ------------------ 링크 ------------------ */
+
+a{
+
+color:#f7d18c;
+
+text-decoration:none;
+
+}
+
+a:hover{
+
+color:white;
+
+}
+
+/* ------------------ 모바일 ------------------ */
+
+@media(max-width:768px){
+
+.title{
+
+font-size:22px;
+
+line-height:1.8;
+
+}
+
+.sub{
+
+font-size:13px;
+
+}
+
+.box{
+
+padding:20px;
+
+}
+
+.box h2{
+
+font-size:15px;
+
+}
+
+.box p{
+
+font-size:15px;
+
+}
+
+.loaderTitle{
+
+font-size:14px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div id="clickParticle"></div>
+
+<div class="cursor"></div>
+
+<!-- ==================== 로딩 ==================== -->
+
+<div id="loading">
+
+<div class="loaderTitle">
+
+LOADING...
+
+</div>
+
+<div class="bar">
+
+<div class="barFill"></div>
+
+</div>
+
+<div class="loaderText">
+
+May the rainbow stay together forever.
+
+</div>
+
+</div>
+
+<!-- ==================== 첫 화면 ==================== -->
+
+<section id="home">
+
+<img src="Frontier.png" class="logo">
+
+<div class="title" id="typing"></div>
+
+<div class="sub">
+
+픽셀리 2차 창작 팀
+
+</div>
+
+<div class="credit">
+
+LR. 리아 & 오애 공동제작
+
+</div>
+
+</section>
+
+<!-- ==================== 소개 ==================== -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="box">
+
+<h2>TEAM INTRODUCTION</h2>
+
+<img src="Frontier.png" class="logo" style="width:50px;margin-bottom:15px;">
+
+<p>
+
+<strong>Team. Frontier</strong>는 새로운 이야기를 개척하자는 마음을 담아
+<strong>2026년 7월 11일</strong> 시작되었습니다.<br><br>
+
+개척자들이 새로운 개척지(Story)를 개척하는 곳.<br>
+어서 오세요, 여기는 <strong>프론티어</strong>입니다.
+
+</p>
+
+</div>
+
+<!-- ==================== 관리진 ==================== -->
+
+<div class="box">
+
+<h2>STAFF</h2>
+
+<details>
+
+<summary>팀장 | 눈꽃</summary>
+
+<p>
+
+<b>Frontier의 리더</b><br><br>
+
+팀원들과의 교류, 협력, 합작 주관을 담당한 프론티어의 리더입니다.<br><br>
+
+여러 합작에 참여한 경험이 있으며,
+2차 창작 팀의 리더를 담당한 경험을 가지고 있습니다.<br><br>
+
+프론티어의 리더로써 여러 일을 함께할 것이며,
+작가님을 만날 날을 고대하고 있습니다.
+
+</p>
+
+</details>
+
+<details>
+
+<summary>부팀장 | 후유</summary>
+
+<p>
+
+<b>Frontier의 서브리더</b><br><br>
+
+팀장을 보조하며 여러 업무에 참여하는 역할을 담당한
+프론티어의 서브리더입니다.<br><br>
+
+다양한 장르의 글을 오가며 여러 작품을 집필했으며,
+기쁘게도 이번 프론티어 프로젝트에 참여하게 되었습니다.<br><br>
+
+작년에 100만 자가 넘는 글을 집필했으며,
+활발한 활동으로 작가님과 함께할 것입니다.
+
+</p>
+
+</details>
+
+<details>
+
+<summary>매니저 | 오애</summary>
+
+<p>
+
+<b>Frontier의 매니저</b><br><br>
+
+팀의 운영, 규칙 적용, 포스터 제작 등을 담당하고 있습니다.<br><br>
+
+올해 문예창작과 입시를 준비하고 있으며,
+이러한 이유로 인해 합작에 참여하기 어려우나
+감사하게도 운영을 함께하게 되었습니다.<br><br>
+
+6년 가까이 되는 글쓰기 경력을 가졌습니다.<br>
+또한 크레페 커미션 운영을 했었으며,
+학생 대상 공모전에 수상한 경력도 함께 가지고 있습니다.
+
+</p>
+
+</details>
+
+</div>
+
+<!-- ==================== 팀원 ==================== -->
+
+<div class="box">
+
+<h2>FRONTIER MEMBERS</h2>
+
+<img src="Frontier.png" class="logo" style="width:42px;margin-bottom:20px;">
+
+<p>
+
+<b>개척자 리스트</b>
+
+<br><br>
+
+【 개척자 관리진 】
+
+<br>
+
+눈꽃 / 후유 / 오애
+
+<br><br>
+
+【 1기 개척자 】
+
+<br>
+
+슈팝 / 금꽃 / 셰인 / 서르설아
+
+<br><br>
+
+【 2기 개척자 】
+
+<br>
+
+황치즈 / 하진 / (모집중)
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==================== 가입 / 링크 ==================== -->
+
+<section id="join">
+
+<div class="container">
+
+<div class="box">
+
+<h2>JOIN FRONTIER</h2>
+
+<img src="Frontier.png" class="logo" style="width:48px;margin-bottom:15px;">
+
+<p>
+
+<b>가입 조건</b>
+
+<br><br>
+
+1 │ 픽셀리 글을 2편 이상 연재하거나 1500자 이상 쓰신 분.
+
+<br><br>
+
+2 │ 3개월 이상 활동하실 분.
+
+<br><br>
+
+3 │ 규칙을 준수하실 분.
+
+<br><br><br>
+
+<b>가입처 (매니저 오애)</b>
+
+<br><br>
+
+▶ <a href="https://open.kakao.com/o/slxvSECi" target="_blank">
+
+https://open.kakao.com/o/slxvSECi
+
+</a>
+
+</p>
+
+</div>
+
+<div class="box">
+
+<h2>LINK</h2>
+
+<p>
+
+<b>첫 모집 공지</b>
+
+<br><br>
+
+▶ <a href="https://posty.pe/i0cczw" target="_blank">
+
+https://posty.pe/i0cczw
+
+</a>
+
+<br><br><br>
+
+<b>상시 모집 공지</b>
+
+<br><br>
+
+▶ 작성중
+
+<br><br><br>
+
+<b>규칙</b>
+
+<br><br>
+
+▶ 작성중
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+
+<footer style="padding:80px 20px;text-align:center;">
+
+<img src="Frontier.png"
+style="width:55px;margin-bottom:25px;image-rendering:pixelated;">
+
+<p style="line-height:2.2;font-size:15px;">
+
+제작 │ LR. 리아 & 오애
+
+<br>
+
+From │ PIXELY
+
+<br><br>
+
+<strong style="font-size:18px;">
+
+새로운 이야기를 개척하는 곳,
+
+<br>
+
+프론티어.
+
+</strong>
+
+</p>
+
+</footer>
+
+<script>
+
+/* =========================
+   Team. Frontier
+   JavaScript
+========================= */
+
+/* ---------- 로딩 ---------- */
+
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+document.getElementById("loading").style.opacity="0";
+
+setTimeout(()=>{
+
+document.getElementById("loading").style.display="none";
+
+},1000);
+
+},2800);
+
+});
+
+/* ---------- 타자 효과 ---------- */
+
+const text="Team. Frontier";
+
+const typing=document.getElementById("typing");
+
+let index=0;
+
+function typeEffect(){
+
+if(index<text.length){
+
+typing.innerHTML+=text.charAt(index);
+
+index++;
+
+setTimeout(typeEffect,120);
+
+}
+
+}
+
+setTimeout(typeEffect,600);
+
+/* ---------- 커서 ---------- */
+
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+cursor.style.left=e.clientX+"px";
+
+cursor.style.top=e.clientY+"px";
+
+});
+
+/* ---------- 배경 파티클 ---------- */
+
+const particleArea=document.getElementById("particles");
+
+for(let i=0;i<55;i++){
+
+const p=document.createElement("div");
+
+const size=Math.random()*4+2;
+
+p.style.position="fixed";
+
+p.style.width=size+"px";
+
+p.style.height=size+"px";
+
+p.style.background="#f7d18c";
+
+p.style.opacity=Math.random()*0.6+0.2;
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.top=Math.random()*100+"vh";
+
+p.style.borderRadius="50%";
+
+p.style.pointerEvents="none";
+
+p.style.animation=`float ${Math.random()*8+10}s linear infinite`;
+
+p.style.animationDelay=`-${Math.random()*10}s`;
+
+particleArea.appendChild(p);
+
+}
+
+/* ---------- 클릭 파티클 ---------- */
+
+document.addEventListener("click",(e)=>{
+
+for(let i=0;i<12;i++){
+
+const dot=document.createElement("div");
+
+dot.style.position="fixed";
+
+dot.style.left=e.clientX+"px";
+
+dot.style.top=e.clientY+"px";
+
+dot.style.width="6px";
+
+dot.style.height="6px";
+
+dot.style.background="#f7d18c";
+
+dot.style.borderRadius="50%";
+
+dot.style.pointerEvents="none";
+
+dot.style.zIndex="999";
+
+document.body.appendChild(dot);
+
+const angle=Math.random()*Math.PI*2;
+
+const distance=40+Math.random()*70;
+
+const x=Math.cos(angle)*distance;
+
+const y=Math.sin(angle)*distance;
+
+dot.animate([
+
+{
+
+transform:"translate(0,0) scale(1)",
+
+opacity:1
+
+},
+
+{
+
+transform:`translate(${x}px,${y}px) scale(0)`,
+
+opacity:0
+
+}
+
+],{
+
+duration:700,
+
+easing:"ease-out"
+
+});
+
+setTimeout(()=>{
+
+dot.remove();
+
+},700);
+
+}
+
+});
+
+/* ---------- 스크롤 등장 ---------- */
+
+const observer=new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.animate([
+
+{
+
+opacity:0,
+
+transform:"translateY(40px)"
+
+},
+
+{
+
+opacity:1,
+
+transform:"translateY(0)"
+
+}
+
+],{
+
+duration:700,
+
+fill:"forwards"
+
+});
+
+observer.unobserve(entry.target);
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".box").forEach(box=>{
+
+box.style.opacity="0";
+
+observer.observe(box);
+
+});
+
+</script>
+
+<style>
+
+/* ---------- 파티클 움직임 ---------- */
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-25px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/* ---------- 모바일 ---------- */
+
+@media(max-width:768px){
+
+.cursor{
+
+display:none;
+
+}
+
+}
+
+</style>
+
+</body>
+
+</html>
